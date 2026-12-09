@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PublishAot>true</PublishAot>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <AssemblyName>MesenLauncher</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- 打包前把程序目录压成 mesen-archive.7z，并把 7zr.exe 放在本目录 -->
+    <EmbeddedResource Include="mesen-archive.7z" LogicalName="embedded.mesen.7z" Condition="Exists('mesen-archive.7z')" />
+    <EmbeddedResource Include="7zr.exe" LogicalName="embedded.7zr.exe" Condition="Exists('7zr.exe')" />
+  </ItemGroup>
+</Project>
