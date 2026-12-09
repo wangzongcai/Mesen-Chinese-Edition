@@ -1,0 +1,6 @@
+*.user
+bin/
+obj/
+*.7z
+*.exe
+Mesen/
